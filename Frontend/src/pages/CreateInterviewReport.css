@@ -1,0 +1,99 @@
+
+.interview-form-section,
+.report-result {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  margin-top: 25px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.interview-form-section {
+  max-width: 850px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #29243d;
+}
+
+.form-group input[type="file"],
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dedbea;
+  border-radius: 9px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #7654d6;
+  box-shadow: 0 0 0 3px rgba(118, 84, 214, 0.1);
+}
+
+.file-name {
+  color: #7654d6;
+  font-size: 13px;
+}
+
+.form-error {
+  color: #dc2626;
+  margin-bottom: 15px;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.match-score {
+  background: #f5f1ff;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.match-score h1 {
+  color: #7654d6;
+  font-size: 38px;
+  margin: 10px 0 0;
+}
+
+.report-result h3 {
+  color: #30264b;
+  margin-top: 30px;
+}
+
+.report-card {
+  border: 1px solid #e9e5f2;
+  padding: 18px;
+  border-radius: 10px;
+  margin: 14px 0;
+}
+
+.report-card h4 {
+  color: #392b60;
+  margin-top: 0;
+}
+
+.report-card p,
+.report-card li {
+  color: #625d70;
+  line-height: 1.6;
+}

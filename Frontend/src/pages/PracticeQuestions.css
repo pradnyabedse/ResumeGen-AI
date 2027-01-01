@@ -1,0 +1,309 @@
+
+.practice-questions-page {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 24px;
+}
+
+.practice-questions-page h1 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #1f2937;
+}
+
+.practice-questions-page h2 {
+  font-size: 22px;
+  margin: 30px 0 18px;
+  color: #374151;
+}
+
+.question-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease;
+}
+
+.question-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.question-card h3 {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #111827;
+  margin: 0 0 12px;
+}
+
+.question-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b7280;
+  margin: 0;
+}
+
+.practice-questions-page > p {
+  color: #6b7280;
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  .practice-questions-page {
+    padding: 16px;
+    margin: 15px auto;
+  }
+
+  .practice-questions-page h1 {
+    font-size: 24px;
+  }
+
+  .practice-questions-page h2 {
+    font-size: 19px;
+  }
+
+  .question-card {
+    padding: 16px;
+  }
+}
+
+
+.evaluation-card {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+}
+
+.evaluation-card h3 {
+  color: #1d4ed8;
+  margin-bottom: 15px;
+}
+
+.evaluation-card h2 {
+  color: #15803d;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.evaluation-card h4 {
+  color: #374151;
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.evaluation-card p,
+.evaluation-card li {
+  color: #4b5563;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.evaluation-card ul {
+  padding-left: 20px;
+}
+
+/* Main page heading */
+.practice-questions-page h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #172554;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+/* Optional page description */
+.practice-questions-page .page-description {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* Section headings */
+.practice-questions-page h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 35px 0 20px;
+  padding: 14px 18px;
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+}
+
+/* Question cards */
+.question-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  transition: all 0.25s ease;
+}
+
+.question-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Question title */
+.question-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+/* Interviewer intention */
+.question-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Answer textarea */
+.question-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin-top: 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.question-card textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.question-card textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Submit button */
+.question-card button {
+  margin-top: 14px;
+  padding: 11px 22px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.question-card button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.question-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error message */
+.error-message {
+  color: #dc2626 !important;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .practice-questions-page {
+    padding: 16px;
+  }
+
+  .practice-questions-page h1 {
+    font-size: 24px;
+  }
+
+  .practice-questions-page h2 {
+    font-size: 18px;
+    padding: 12px;
+  }
+
+  .question-card {
+    padding: 17px;
+  }
+}
+.generate-questions-container {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.generate-questions-btn {
+  background: #2563eb;
+  color: white;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.generate-questions-btn:hover {
+  background: #1d4ed8;
+}
+
+.generate-questions-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.question-number {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.generation-options {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.generation-options div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.generation-options label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.generation-options select {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  min-width: 160px;
+}
+.generation-options input {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  min-width: 220px;
+  font-size: 14px;
+}

@@ -24,6 +24,7 @@ async function registerUserController(req, res) {
     //   });
     // }
     const { email, username, password } = req.body || {};
+   
     if (!email || !username || !password) {
       return res.status(400).json({
         message: "Please Provide username,email and password",
@@ -36,15 +37,17 @@ async function registerUserController(req, res) {
       });
     }
 
-    const isUserAlreadyExists = await userModel.findOne({
-      $or: [{ email }, { username }],
-    });
+    // const isUserAlreadyExists = await userModel.findOne({
+    //   $or: [{ email }, { username }],
+    // });
 
-    if (isUserAlreadyExists) {
-      return res.status(400).json({
-        message: "User already exists with email or username",
-      });
-    }
+
+    // console.log("isUserAlreadyExists",isUserAlreadyExists)
+    // if (isUserAlreadyExists) {
+    //   return res.status(400).json({
+    //     message: "User already exists with email or username",
+    //   });
+    // }
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(password, saltRounds);
     const user = await userModel.create({
@@ -57,17 +60,26 @@ async function registerUserController(req, res) {
       id: user._id,
       username: user.username,
     };
-    const token = jwt.sign(payload, process.env.JWT_SECRET, {
-      expiresIn: "1d",
+    const accessToken = jwt.sign(payload, process.env.JWT_SECRET, {
+      expiresIn: "15m",
+    });
+     const refreshToken = jwt.sign(payload, process.env.JWT_SECRET, {
+      expiresIn: "7d",
     });
 
-    res.cookie("token", token);
+ res.cookie("refreshToken", refreshToken,{
+  httpOnly:true,
+  secure:true,
+  maxAge:7 * 24* 60*60*1000
+ });
+    res.cookie("accessToken", accessToken);
     res.status(201).json({
       message: "User Register Successfully",
       user: {
         id: user._id,
         username: user.username,
         email: user.email,
+        accessToken:accessToken
       },
     });
   } catch (error) {
@@ -87,7 +99,6 @@ async function registerUserController(req, res) {
 async function loginUserController(req, res) {
   try {
     const { email, password } = req.body || {};
-
     if (!email || !password) {
       return res.status(400).json({
         message: "Please provide email and password",
@@ -95,6 +106,7 @@ async function loginUserController(req, res) {
     }
 
     const user = await userModel.findOne({ email });
+   
 
     if (!user) {
       return res.status(400).json({
@@ -104,21 +116,23 @@ async function loginUserController(req, res) {
 
     const existingToken = req.cookies?.token;
 
-    if (existingToken) {
-      try {
-        const decoded = jwt.verify(existingToken, process.env.JWT_SECRET);
+    
 
-        if (decoded.id.toString() === user._id.toString()) {
-          return res.status(400).json({
-            message: "You are already logged in",
-          });
-        }
-      } catch (error) {
-        if (error.name !== "TokenExpiredError") {
-          console.log("Existing token is invalid:", error.message);
-        }
-      }
-    }
+    // if (existingToken) {
+    //   try {
+    //     const decoded = jwt.verify(existingToken, process.env.JWT_SECRET);
+
+    //     if (decoded.id.toString() === user._id.toString()) {
+    //       return res.status(400).json({
+    //         message: "You are already logged in",
+    //       });
+    //     }
+    //   } catch (error) {
+    //     if (error.name !== "TokenExpiredError") {
+    //       console.log("Existing token is invalid:", error.message);
+    //     }
+    //   }
+    // }
     const isPasswordMatch = await bcrypt.compare(password, user.password);
 
     if (!isPasswordMatch) {
@@ -140,7 +154,8 @@ async function loginUserController(req, res) {
       secure: false,
       sameSite: "lax",
     });
-
+    
+  
     return res.status(200).json({
       message: "User Login Successfully",
       user: {
@@ -159,6 +174,7 @@ async function loginUserController(req, res) {
 async function logoutUserController(req, res) {
   try {
     const token = req.cookies.token;
+  
 
     if (token) {
       await tokenBlacklistModel.create({ token });
@@ -173,20 +189,39 @@ async function logoutUserController(req, res) {
   }
 }
 
+
 async function getMeController(req, res) {
   try {
     const user = await userModel.findById(req.user.id);
+   
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
 
     res.status(200).json({
-      message: "User details fetch successfully",
+      success: true,
+      message: "User details fetched successfully",
       users: {
         id: user._id,
         username: user.username,
         email: user.email,
       },
     });
-  } catch (error) {}
+
+  } catch (error) {
+    console.log("Get user error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
 }
+
 
 module.exports = {
   registerUserController,
