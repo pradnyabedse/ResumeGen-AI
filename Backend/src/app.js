@@ -7,9 +7,15 @@ const interviewQuestionRoutes = require("./Routes/interviewQuestionRoutes")
 
 const cors = require("cors");
 const app = express()
+
+const allowedOrigins = [
+  "http://localhost:5173",
+"https://resume-gen-ai-5t62.vercel.app"
+];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
