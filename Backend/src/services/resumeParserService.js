@@ -1,4 +1,15 @@
 
+const {
+  DOMMatrix,
+  ImageData,
+  Path2D,
+} = require("@napi-rs/canvas");
+
+// Make canvas APIs available globally before loading pdf-parse
+global.DOMMatrix = DOMMatrix;
+global.ImageData = ImageData;
+global.Path2D = Path2D;
+
 const { PDFParse } = require("pdf-parse");
 const mammoth = require("mammoth");
 
